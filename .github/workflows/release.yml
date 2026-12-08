@@ -1,0 +1,21 @@
+name: Release
+
+# Push em main: se o VERSION ainda não tem tag, cria a tag e publica a imagem.
+# Push de tag: publica direto.
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    uses: lucaswilliameufrasio/release-workflows/.github/workflows/container-tag-release.yml@v1
+    with:
+      image: ghcr.io/lucaswilliameufrasio/valkey-mcp
+      target: api

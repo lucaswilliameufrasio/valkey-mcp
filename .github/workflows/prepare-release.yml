@@ -1,0 +1,27 @@
+name: Prepare Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão (ex.: 0.3.0 ou v0.3.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare:
+    uses: lucaswilliameufrasio/release-workflows/.github/workflows/container-prepare-release.yml@v1
+    with:
+      version: ${{ inputs.version }}
+      bump_command: 'python3 - <<PY
+import re
+v = open("VERSION").read().strip()
+p = "Cargo.toml"
+s = open(p).read()
+s = re.sub(r"(?m)^(version\s*=\s*\")[^\"]+(\")", r"\g<1>" + v + r"\g<2>", s, count=1)
+open(p, "w").write(s)
+PY'
